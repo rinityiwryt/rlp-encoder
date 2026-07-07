@@ -1,0 +1,9 @@
+[package]
+name = "rlp-encoder"
+version = "0.1.0"
+edition = "2021"
+authors = ["Tiago Costa"]
+license = "MIT"
+description = "Recursive Length Prefix encoder for the command line"
+
+[dependencies]
