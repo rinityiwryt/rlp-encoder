@@ -72,6 +72,13 @@ mod tests {
     }
 
     #[test]
+    fn fifty_five_byte_string_stays_short() {
+        let encoded = encode_bytes(&[0x61; 55]);
+        assert_eq!(encoded[0], 0xb7);
+        assert_eq!(encoded.len(), 56);
+    }
+
+    #[test]
     fn long_string_uses_length_of_length() {
         let encoded = encode_bytes(&[0x61; 56]);
         assert_eq!(encoded[0], 0xb8);
@@ -98,5 +105,14 @@ mod tests {
         let inner = encode_list(&[encode_bytes(&[0x01]), encode_bytes(&[0x02])]);
         let outer = encode_list(&[inner, encode_bytes(&[0x03])]);
         assert_eq!(to_hex(&outer), "c4c2010203");
+    }
+
+    #[test]
+    fn long_list_payload_uses_length_of_length() {
+        let items: Vec<Vec<u8>> = (0..60).map(|i| encode_bytes(&[i as u8])).collect();
+        let encoded = encode_list(&items);
+        assert_eq!(encoded[0], 0xf8);
+        assert_eq!(encoded[1], 60);
+        assert_eq!(encoded.len(), 62);
     }
 }
